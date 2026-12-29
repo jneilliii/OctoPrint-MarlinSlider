@@ -140,7 +140,7 @@ class MarlinSliderPlugin(
 
     def rewrite_marlinslider(self, comm_instance, phase, cmd, cmd_type, gcode, *args, **kwargs):
         if gcode and gcode.startswith('M106') and not self.lockfan:
-            fanPwm = re.search("S(\d+\.?\d*)", cmd)
+            fanPwm = re.search(r"S(\d+\.?\d*)", cmd)
             if fanPwm and fanPwm.group(1):
                 fanPwm = fanPwm.group(1)
                 if Decimal(fanPwm) < self.minPWM and Decimal(fanPwm) != 0:
@@ -152,7 +152,7 @@ class MarlinSliderPlugin(
                     new_cmd = cmd.replace("S" + str(fanPwm), "S" + str(self.maxPWM) )
                     return new_cmd,
         elif gcode and gcode.startswith('M220'):
-            feedNum = re.search("S(\d+\.?\d*)", cmd)
+            feedNum = re.search(r"S(\d+\.?\d*)", cmd)
             if feedNum and feedNum.group(1):
                 feedNum = feedNum.group(1)
                 if Decimal(feedNum) < self.minFeedR and Decimal(feedNum) != 0:
@@ -165,7 +165,7 @@ class MarlinSliderPlugin(
                     new_cmd = cmd.replace("S" + str(feedNum), "S" + str(self.maxFeedR) )
                     return new_cmd,
         elif gcode and gcode.startswith('M221'):
-            flowNum = re.search("S(\d+\.?\d*)", cmd)
+            flowNum = re.search(r"S(\d+\.?\d*)", cmd)
             if flowNum and flowNum.group(1):
                 flowNum = flowNum.group(1)
                 if Decimal(flowNum) < self.minFlowR and Decimal(flowNum) != 0:
@@ -187,46 +187,46 @@ class MarlinSliderPlugin(
         if gcode and gcode.startswith(('M106', 'M107')):
 # M107 w-w/o P
             if gcode.startswith('M107'):
-                fanPwm = re.search("S(\d+\.?\d*)", "S0")
+                fanPwm = re.search(r"S(\d+\.?\d*)", "S0")
 # M106 alome
             elif cmd == 'M106':
-                fanPwm = re.search("S(\d+\.?\d*)", "S255")
-# M106 w S T I P 
+                fanPwm = re.search(r"S(\d+\.?\d*)", "S255")
+# M106 w S T I P
             elif gcode.startswith('M106'):
-                fanPwm = re.search("S(\d+\.?\d*)", cmd)
+                fanPwm = re.search(r"S(\d+\.?\d*)", cmd)
 # No S - tell me!
                 if fanPwm is None:
-                    fanPwm = re.search("S(-?\d+\.?\d*)", "S-1")
+                    fanPwm = re.search(r"S(-?\d+\.?\d*)", "S-1")
 # Fans - Track [P] [I] and [T]
             fanI = cmd.find('I')
             if fanI > 0:
-                fanPreset = re.search("I(\d+\.?\d*)", cmd)
+                fanPreset = re.search(r"I(\d+\.?\d*)", cmd)
             else:
-                fanPreset = re.search("I(-?\d+\.?\d*)", "I-1")
+                fanPreset = re.search(r"I(-?\d+\.?\d*)", "I-1")
             fanP = cmd.find('P')
             if fanP > 0:
-                fanIndex = re.search("P(\d+\.?\d*)", cmd)
+                fanIndex = re.search(r"P(\d+\.?\d*)", cmd)
             else:
-                fanIndex = re.search("P(-?\d+\.?\d*)", "P-1")
+                fanIndex = re.search(r"P(-?\d+\.?\d*)", "P-1")
             fanT = cmd.find('T')
             if fanT > 0:
-                fanSecnd = re.search("T(\d+\.?\d*)", cmd)
+                fanSecnd = re.search(r"T(\d+\.?\d*)", cmd)
             else:
-                fanSecnd = re.search("T(-?\d+\.?\d*)", "T-1")
+                fanSecnd = re.search(r"T(-?\d+\.?\d*)", "T-1")
 
             self._plugin_manager.send_plugin_message(self._identifier, {'fanPwm': float(fanPwm.group(1)),'fanP': fanP,'fanI': fanI,'fanT': fanT,'fanIndex': float(fanIndex.group(1)),'fanPreset': float(fanPreset.group(1)),'fanSecnd': float(fanSecnd.group(1))})
 # Fans thru material presets
         elif gcode and gcode.startswith('M145'):
             # need S and F no S = S0
-            tool = re.search("S(\d+\.?\d*)", cmd)
+            tool = re.search(r"S(\d+\.?\d*)", cmd)
             if tool is None:
-                tool = re.search("S(\d+\.?\d*)", "S0")
-            fanPwm = re.search("F(\d+\.?\d*)", cmd)
+                tool = re.search(r"S(\d+\.?\d*)", "S0")
+            fanPwm = re.search(r"F(\d+\.?\d*)", cmd)
             if fanPwm and fanPwm.group(1):
                 self._plugin_manager.send_plugin_message(self._identifier, {'fanPwm': float(fanPwm.group(1)),'fanP': -1,'fanI': -10,'fanT': -1,'fanIndex': -1.0,'fanPreset': float(tool.group(1)),'fanSecnd': -1.0})
 # Feedrate - Check for [B]ackup and [R]estore flags
         elif gcode and gcode.startswith('M220'):
-            feedNum = re.search("S(\d+\.?\d*)", cmd)
+            feedNum = re.search(r"S(\d+\.?\d*)", cmd)
             feedB = cmd.find('B')
             feedR = cmd.find('R')
             if feedNum and feedNum.group(1):
@@ -235,16 +235,16 @@ class MarlinSliderPlugin(
                 self._plugin_manager.send_plugin_message(self._identifier, {'feedNum': float("-1"),'feedB': feedB,'feedR': feedR})
 # Flowrate - Track thr [T]ool presets
         elif gcode and gcode.startswith('M221'):
-            flowNum = re.search("S(\d+\.?\d*)", cmd)
+            flowNum = re.search(r"S(\d+\.?\d*)", cmd)
             toolR = cmd.find('T')
             if toolR > 0:
-                toolRef = re.search("T(\d+\.?\d*)", cmd)
+                toolRef = re.search(r"T(\d+\.?\d*)", cmd)
             else:
-                toolRef = re.search("T(\d+\.?\d*)", "T0") # should be current tool?
+                toolRef = re.search(r"T(\d+\.?\d*)", "T0") # should be current tool?
             if flowNum and flowNum.group(1):
                 self._plugin_manager.send_plugin_message(self._identifier, {'flowNum': float(flowNum.group(1)),'toolR': toolR, 'toolRef': float(toolRef.group(1))})
         elif gcode and gcode.startswith('T'):
-            toolNum = re.search("T(\d+\.?\d*)", cmd)
+            toolNum = re.search(r"T(\d+\.?\d*)", cmd)
             if toolNum and toolNum.group(1):
                 self._plugin_manager.send_plugin_message(self._identifier, {'toolNum': float(toolNum.group(1))})
 
@@ -258,21 +258,21 @@ class MarlinSliderPlugin(
 # Recv: echo:  M145 Sx Hxxx.xx Bxx.xx Fx
     def render_marlinslider_received(self, comm, line, *args, **kwargs):
         if line and line.startswith(('FR', 'echo:E', 'echo:  M145')):
-# From M220        
+# From M220
             if line.startswith('FR'):
-                feedNum = re.search(":(\d+\.?\d*)", line)
+                feedNum = re.search(r":(\d+\.?\d*)", line)
                 if feedNum and feedNum.group(1):
                     self._plugin_manager.send_plugin_message(self._identifier, {'feedNum': float(feedNum.group(1))})
-# From M221                    
+# From M221
             elif line.startswith('echo:E'):
-                tool = re.search("E(\d+\.?\d*)", line)
-                flowNum = re.search("Flow: (\d+\.?\d*)", line)
+                tool = re.search(r"E(\d+\.?\d*)", line)
+                flowNum = re.search(r"Flow: (\d+\.?\d*)", line)
                 if flowNum and flowNum.group(1):
                     self._plugin_manager.send_plugin_message(self._identifier, {'flowNum': float(flowNum.group(1)), 'toolR': 1, 'toolRef': float(tool.group(1))})
 # From M503
             elif line.startswith('echo:  M145'):
-                tool = re.search("S(\d+\.?\d*)", line)
-                fanPwm = re.search("F(\d+\.?\d*)", line)
+                tool = re.search(r"S(\d+\.?\d*)", line)
+                fanPwm = re.search(r"F(\d+\.?\d*)", line)
                 self._plugin_manager.send_plugin_message(self._identifier, {'fanPwm': float(fanPwm.group(1)),'fanP': -1,'fanI': -10,'fanT': -1,'fanIndex': -1.0,'fanPreset': float(tool.group(1)),'fanSecnd': -1.0})
         return line
 
