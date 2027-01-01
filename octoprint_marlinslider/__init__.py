@@ -48,33 +48,33 @@ class MarlinSliderPlugin(
     def on_settings_save(self, data):
         s = self._settings
         if "defaultFanSpeed" in list(data.keys()):
-            s.setInt(["defaultFanSpeed"], data["defaultFanSpeed"])
+            s.set_int(["defaultFanSpeed"], data["defaultFanSpeed"])
         if "minSpeed" in list(data.keys()):
-            s.setInt(["minSpeed"], data["minSpeed"])
+            s.set_int(["minSpeed"], data["minSpeed"])
         if "maxSpeed" in list(data.keys()):
-            s.setInt(["maxSpeed"], data["maxSpeed"])
+            s.set_int(["maxSpeed"], data["maxSpeed"])
         if "defaultFeedR" in list(data.keys()):
-            s.setInt(["defaultFeedR"], data["defaultFeedR"])
+            s.set_int(["defaultFeedR"], data["defaultFeedR"])
         if "minFeedR" in list(data.keys()):
-            s.setInt(["minFeedR"], data["minFeedR"])
+            s.set_int(["minFeedR"], data["minFeedR"])
         if "maxFeedR" in list(data.keys()):
-            s.setInt(["maxFeedR"], data["maxFeedR"])
+            s.set_int(["maxFeedR"], data["maxFeedR"])
         if "defaultFlowR" in list(data.keys()):
-            s.setInt(["defaultFlowR"], data["defaultFlowR"])
+            s.set_int(["defaultFlowR"], data["defaultFlowR"])
         if "minFlowR" in list(data.keys()):
-            s.setInt(["minFlowR"], data["minFlowR"])
+            s.set_int(["minFlowR"], data["minFlowR"])
         if "maxFlowR" in list(data.keys()):
-            s.setInt(["maxFlowR"], data["maxFlowR"])
+            s.set_int(["maxFlowR"], data["maxFlowR"])
         if "notifyDelay" in list(data.keys()):
-            s.setInt(["notifyDelay"], data["notifyDelay"])
+            s.set_int(["notifyDelay"], data["notifyDelay"])
         if "lockfan" in list(data.keys()):
             s.set(["lockfan"], data["lockfan"])
         if "lastSentSpeed" in list(data.keys()):
-            s.setInt(["lastSentSpeed"], data["lastSentSpeed"])
+            s.set_int(["lastSentSpeed"], data["lastSentSpeed"])
         if "lastSentFeedR" in list(data.keys()):
-            s.setInt(["lastSentFeedR"], data["lastSentFeedR"])
+            s.set_int(["lastSentFeedR"], data["lastSentFeedR"])
         if "lastSentFlowR" in list(data.keys()):
-            s.setInt(["lastSentFlowR"], data["lastSentFlowR"])
+            s.set_int(["lastSentFlowR"], data["lastSentFlowR"])
         if "defaultLastSpeed" in list(data.keys()):
             s.set(["defaultLastSpeed"], data["defaultLastSpeed"])
         if "defaultLastFeedR" in list(data.keys()):
@@ -117,21 +117,24 @@ class MarlinSliderPlugin(
             css=["css/marlinslider.css"]
         )
 
+    def is_template_autoescaped(self):
+        return True
+
     def get_template_configs(self):
         return [
             dict(type="settings", custom_bindings=False)
         ]
 
     def get_settings_updates(self):
-        self.defaultFanSpeed = self._settings.getInt(["defaultFanSpeed"])
-        self.minSpeed = self._settings.getInt(["minSpeed"])
-        self.maxSpeed = self._settings.getInt(["maxSpeed"])
-        self.defaultFeedR = self._settings.getInt(["defaultFeedR"])
-        self.minFeedR = self._settings.getInt(["minFeedR"])
-        self.maxFeedR = self._settings.getInt(["maxFeedR"])
-        self.defaultFlowR = self._settings.getInt(["defaultFlowR"])
-        self.minFlowR = self._settings.getInt(["minFlowR"])
-        self.maxFlowR = self._settings.getInt(["maxFlowR"])
+        self.defaultFanSpeed = self._settings.get_int(["defaultFanSpeed"])
+        self.minSpeed = self._settings.get_int(["minSpeed"])
+        self.maxSpeed = self._settings.get_int(["maxSpeed"])
+        self.defaultFeedR = self._settings.get_int(["defaultFeedR"])
+        self.minFeedR = self._settings.get_int(["minFeedR"])
+        self.maxFeedR = self._settings.get_int(["maxFeedR"])
+        self.defaultFlowR = self._settings.get_int(["defaultFlowR"])
+        self.minFlowR = self._settings.get_int(["minFlowR"])
+        self.maxFlowR = self._settings.get_int(["maxFlowR"])
         self.lockfan = self._settings.get(["lockfan"])
 
         getcontext().prec=5 #sets precision for "Decimal" not sure if this'll cause conflicts, ideas?
